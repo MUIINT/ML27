@@ -100,3 +100,6 @@ rsconnect/
 *local.ipynb
 
 *__pycache__/
+
+# Jupyter automatic backups
+.ipynb_checkpoints/
