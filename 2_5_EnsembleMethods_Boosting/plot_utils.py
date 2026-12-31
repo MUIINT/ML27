@@ -1,4 +1,4 @@
-import matplotlib.cm as cm
+import matplotlib.pyplot as plt
 import matplotlib.colors as col
 import numpy as np
 
@@ -21,7 +21,7 @@ def plot_2d_data(ax, X, y, s=20, alpha=0.95, xlabel=None, ylabel=None, title=Non
 
     markers = ['o', 's', '^', 'v', '<', '>', 'p']
 
-    cmap = cm.get_cmap(colormap)
+    cmap = plt.get_cmap(colormap)
     colors = cmap(np.linspace(0, 0.5, num=n_classes))
 
     # Set marker sizes
