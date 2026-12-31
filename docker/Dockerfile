@@ -2,7 +2,7 @@
 # Base: Miniforge 
 # (conda-forge, multi-arch, works on both x86 & Apple silicon)
 # ------------------------------------------------------------
-FROM condaforge/mambaforge:latest
+FROM condaforge/miniforge3:latest
 
 # Avoid interactive prompts
 ENV DEBIAN_FRONTEND=noninteractive
@@ -28,12 +28,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # ------------------------------------------------------------
 # Copy environment.yml (your TF-free env) into container
 # ------------------------------------------------------------
-COPY mlmiin26.yml /tmp/mlmiin26.yml
+COPY mlmiin27.yml /tmp/mlmiin27.yml
 
 # ------------------------------------------------------------
 # Create conda environment
 # ------------------------------------------------------------
-RUN conda env create -f /tmp/mlmiin26.yml && conda clean -afy
+RUN conda env create -f /tmp/mlmiin27.yml && conda clean -afy
 
 # Set environment
 ENV CONDA_DEFAULT_ENV=mlmiin
