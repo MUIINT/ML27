@@ -110,8 +110,7 @@ gs = GridSpec(1, 2)
 plt.subplots_adjust(left=1.2, bottom=0.4, right=1.5, top=1, wspace=1, hspace=0.1)
 grid_positions = [(0, 0), (0, 1)]
 
-row, col = [0, 0]
-ax = fig.add_subplot(gs[row, col])
+ax = fig.add_subplot(gs[0, 0])
 
 ax.hist(
     dfTR_eval.loc[(dfTR_eval["Y"] == 0)]['Y_'+ model_name +'_prob_pos'],
@@ -122,8 +121,7 @@ ax.hist(
 )
 ax.set(title=f'True value Y = 0', xlabel="Mean predicted probability", ylabel="Count")
 
-row, col = [0, 1]
-ax = fig.add_subplot(gs[row, col])
+ax = fig.add_subplot(gs[0, 1])
 
 ax.hist(
     dfTR_eval.loc[(dfTR_eval["Y"] == 1)]['Y_'+ model_name +'_prob_pos'],
