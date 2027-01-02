@@ -4387,7 +4387,7 @@ Transforming Variables.
 <div class="callout-body-container callout-body">
 <p>Many Machine Learning algorithms are affected by the scale of the predictors or require them to be (at least approximately) normal. Therefore we will sometimes apply transformations to the data. A typical example is <strong>standardization</strong> where an input variable <code>X</code> is transformed as: <span class="math display">\[
 X^* = \dfrac{X -\bar X}{s_x}
-\]</span> where <span class="math inline">\(\bar X\)</span> is the mean of <span class="math inline">\(X\)</span> and <span class="math inline">\(s_x\)</span> its (sample) standard deviation. Similar transformations are used to ensure that all values belong to the <span class="math inline">\([0, 1]\)</span> interval, etc.</p>
+\]</span> where <span class="math inline">\(\bar X\)</span> is the mean of <span class="math inline">\(X\)</span> and <span class="math inline">\(s_x\)</span> its (population) standard deviation, computed with denominator <span class="math inline">\(n\)</span>. This is the one that <code>StandardScaler</code> uses below, while the <code>std</code> and <code>describe</code> methods in pandas use the sample standard deviation, with denominator <span class="math inline">\(n - 1\)</span>. The difference is only noticeable in small datasets. Similar transformations are used to ensure that all values belong to the <span class="math inline">\([0, 1]\)</span> interval, etc.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -4634,7 +4634,7 @@ Applying the Preprocessing Pipeline to the Test Set
 <div id="013ab2a8" class="cell">
 <details open class="code-fold">
 <summary>Hide the code</summary>
-<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>preproc_XTS <span class="op">=</span> preproc_pipe.fit_transform(XTS)</span>
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>preproc_XTS <span class="op">=</span> preproc_pipe.transform(XTS) <span class="co"># The pipeline was already fitted with XTR</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>preproc_XTS.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
